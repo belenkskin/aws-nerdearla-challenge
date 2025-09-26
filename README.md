@@ -1,0 +1,94 @@
+# Gestor de Plan de Estudios
+
+Una aplicación web interactiva para gestionar y visualizar el progreso académico de estudiantes universitarios.
+
+## 🚀 Características
+
+- **Gestión de materias**: Agregar, editar y actualizar el estado de las materias
+- **Visualización gráfica**: Nodos conectados que muestran dependencias entre materias
+- **Progreso visual**: Barra de progreso con mensajes motivacionales
+- **Organización temporal**: Materias ordenadas por año académico
+- **Persistencia de datos**: Almacenamiento local automático
+
+## 🎯 Funcionalidades
+
+### Gestión de Materias
+- Cada materia tiene: nombre, año, requisitos (opcionales) y estado
+- Estados: **Pendiente** (rojo) y **Aprobada** (verde)
+- Actualización de estado con un click
+
+### Visualización Interactiva
+- **Nodos**: Representan materias con colores según su estado
+- **Conexiones**: Líneas que muestran dependencias entre materias
+- **Organización**: De izquierda a derecha por año académico
+- **Interactividad**: Click en nodos para cambiar estado
+
+### Sistema de Progreso
+- Cálculo automático del porcentaje de completitud
+- Mensajes motivacionales dinámicos:
+  - < 50%: "Dale vos podes!"
+  - 50%-74%: "Dale que ya tenes la mitad de la carrera adentro!"
+  - ≥ 75%: "Ultimo tiron y ya te recibis!!"
+
+## 🛠️ Tecnologías
+
+- **HTML5**: Estructura de la aplicación
+- **CSS3**: Estilos modernos con gradientes y animaciones
+- **JavaScript ES6**: Lógica de la aplicación y manipulación del DOM
+- **SVG**: Visualización gráfica de nodos y conexiones
+- **LocalStorage**: Persistencia de datos
+
+## 📁 Estructura del Proyecto
+
+```
+nerdearla-challenge/
+├── index.html          # Página principal
+├── styles.css          # Estilos de la aplicación
+├── script.js           # Lógica de la aplicación
+└── README.md           # Documentación
+```
+
+## 🚀 Instalación y Uso
+
+1. **Clonar o descargar** los archivos del proyecto
+2. **Abrir** `index.html` en cualquier navegador web moderno
+3. **Usar** la aplicación:
+   - Click en "Cargar Ejemplo" para ver datos de prueba
+   - Click en "Agregar Materia" para añadir nuevas materias
+   - Click en nodos o botones para cambiar estados
+
+## 📊 Ejemplo de Datos
+
+La aplicación incluye un ejemplo precargado:
+
+| Materia | Estado | Requisitos | Año |
+|---------|--------|------------|-----|
+| Matematica 1 | Aprobada | - | 1 |
+| Pensamiento logico | Pendiente | - | 1 |
+| Matematica 2 | Pendiente | Matematica 1 | 2 |
+| Fisica 1 | Pendiente | Matematica 1, Pensamiento logico | 2 |
+
+## 🎨 Características Visuales
+
+- **Diseño responsivo** que se adapta a diferentes pantallas
+- **Colores intuitivos**: Rojo para pendientes, verde para aprobadas
+- **Animaciones suaves** en hover y transiciones
+- **Interfaz moderna** con gradientes y sombras
+- **Tipografía clara** y legible
+
+## 💾 Persistencia
+
+Los datos se guardan automáticamente en el navegador usando LocalStorage, por lo que el progreso se mantiene entre sesiones.
+
+## 🔧 Personalización
+
+El código está estructurado en clases para facilitar la extensión:
+- `StudyPlanManager`: Clase principal que maneja toda la lógica
+- Métodos separados para visualización, almacenamiento y gestión de datos
+- CSS modular con variables fáciles de modificar
+
+## 📱 Compatibilidad
+
+- Navegadores modernos (Chrome, Firefox, Safari, Edge)
+- Dispositivos móviles y tablets
+- No requiere conexión a internet después de la carga inicial

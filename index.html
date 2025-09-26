@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Estudios</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Gestor de Plan de Estudios</h1>
+        
+        <div class="progress-section">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p id="progressMessage">Dale vos podes!</p>
+        </div>
+
+        <div class="controls">
+            <button id="addSubjectBtn">Agregar Materia</button>
+            <button id="loadExampleBtn">Cargar Ejemplo</button>
+        </div>
+
+        <div id="addSubjectForm" class="form-container" style="display: none;">
+            <h3>Agregar Nueva Materia</h3>
+            <input type="text" id="subjectName" placeholder="Nombre de la materia" required>
+            <input type="number" id="subjectYear" placeholder="Año" min="1" max="6" required>
+            <input type="text" id="subjectRequirements" placeholder="Requisitos (separados por coma)">
+            <button id="saveSubjectBtn">Guardar</button>
+            <button id="cancelBtn">Cancelar</button>
+        </div>
+
+        <div class="visualization-container">
+            <svg id="studyPlanSvg" width="100%" height="600"></svg>
+        </div>
+
+        <div class="subjects-list">
+            <h3>Lista de Materias</h3>
+            <div id="subjectsList"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Estudios</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+        .progress { text-align: center; margin: 20px 0; padding: 15px; border-radius: 5px; font-weight: bold; font-size: 18px; }
+        .career-path { display: flex; gap: 30px; overflow-x: auto; padding: 20px 0; }
+        .year { min-width: 200px; }
+        .year h3 { text-align: center; margin-bottom: 15px; color: #333; }
+        .subject { 
+            padding: 10px; margin: 8px 0; border-radius: 5px; cursor: pointer; 
+            border: 2px solid #ddd; transition: all 0.3s;
+        }
+        .subject.approved { background: #4CAF50; color: white; border-color: #45a049; }
+        .subject.pending { background: #f44336; color: white; border-color: #da190b; }
+        .subject:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        .subject-name { font-weight: bold; margin-bottom: 5px; }
+        .prerequisites { font-size: 12px; opacity: 0.9; }
+        .controls { margin: 20px 0; text-align: center; }
+        button { padding: 10px 20px; margin: 0 5px; border: none; border-radius: 5px; cursor: pointer; background: #2196F3; color: white; }
+        button:hover { background: #1976D2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Plan de Estudios - Ingeniería en Sistemas</h1>
+        <div id="progress" class="progress"></div>
+        <div class="controls">
+            <button onclick="toggleSubject('matematica1')">Toggle Matemática I</button>
+            <button onclick="toggleSubject('programacion1')">Toggle Programación I</button>
+            <button onclick="toggleSubject('algoritmos')">Toggle Algoritmos</button>
+        </div>
+        <div class="career-path" id="careerPath"></div>
+    </div>
+
+    <script>
+        const subjects = {
+            // Año 1
+            matematica1: { name: 'Matemática I', year: 1, prerequisites: [], status: 'approved' },
+            programacion1: { name: 'Programación I', year: 1, prerequisites: [], status: 'approved' },
+            fisica1: { name: 'Física I', year: 1, prerequisites: [], status: 'pending' },
+            
+            // Año 2
+            matematica2: { name: 'Matemática II', year: 2, prerequisites: ['matematica1'], status: 'approved' },
+            programacion2: { name: 'Programación II', year: 2, prerequisites: ['programacion1'], status: 'pending' },
+            algoritmos: { name: 'Algoritmos', year: 2, prerequisites: ['programacion1'], status: 'pending' },
+            
+            // Año 3
+            basesdatos: { name: 'Bases de Datos', year: 3, prerequisites: ['programacion2'], status: 'pending' },
+            redes: { name: 'Redes', year: 3, prerequisites: ['programacion2'], status: 'pending' },
+            ingsoft: { name: 'Ing. Software', year: 3, prerequisites: ['algoritmos'], status: 'pending' },
+            
+            // Año 4
+            sistemas: { name: 'Sistemas Distribuidos', year: 4, prerequisites: ['basesdatos', 'redes'], status: 'pending' },
+            ia: { name: 'Inteligencia Artificial', year: 4, prerequisites: ['algoritmos'], status: 'pending' },
+            
+            // Año 5
+            tesis: { name: 'Tesis', year: 5, prerequisites: ['sistemas', 'ia', 'ingsoft'], status: 'pending' }
+        };
+
+        function canTakeSubject(subjectId) {
+            const subject = subjects[subjectId];
+            return subject.prerequisites.every(prereq => subjects[prereq].status === 'approved');
+        }
+
+        function calculateProgress() {
+            const total = Object.keys(subjects).length;
+            const approved = Object.values(subjects).filter(s => s.status === 'approved').length;
+            return Math.round((approved / total) * 100);
+        }
+
+        function getProgressMessage(percentage) {
+            if (percentage < 50) return "Dale vos podes!";
+            if (percentage <= 74) return "Dale que ya tenes la mitad de la carrera adentro!";
+            return "Ultimo tiron y ya te recibis!!";
+        }
+
+        function updateProgress() {
+            const percentage = calculateProgress();
+            const message = getProgressMessage(percentage);
+            const progressDiv = document.getElementById('progress');
+            progressDiv.textContent = `${percentage}% completado - ${message}`;
+            
+            if (percentage < 50) progressDiv.style.background = '#ffebee';
+            else if (percentage <= 74) progressDiv.style.background = '#fff3e0';
+            else progressDiv.style.background = '#e8f5e8';
+        }
+
+        function renderCareerPath() {
+            const careerPath = document.getElementById('careerPath');
+            careerPath.innerHTML = '';
+            
+            const years = [...new Set(Object.values(subjects).map(s => s.year))].sort();
+            
+            years.forEach(year => {
+                const yearDiv = document.createElement('div');
+                yearDiv.className = 'year';
+                yearDiv.innerHTML = `<h3>Año ${year}</h3>`;
+                
+                Object.entries(subjects)
+                    .filter(([_, subject]) => subject.year === year)
+                    .forEach(([id, subject]) => {
+                        const canTake = canTakeSubject(id);
+                        const subjectDiv = document.createElement('div');
+                        subjectDiv.className = `subject ${subject.status}`;
+                        subjectDiv.style.opacity = canTake || subject.status === 'approved' ? '1' : '0.5';
+                        
+                        const prereqText = subject.prerequisites.length > 0 
+                            ? `Req: ${subject.prerequisites.map(p => subjects[p].name).join(', ')}`
+                            : 'Sin requisitos';
+                        
+                        subjectDiv.innerHTML = `
+                            <div class="subject-name">${subject.name}</div>
+                            <div class="prerequisites">${prereqText}</div>
+                        `;
+                        
+                        subjectDiv.onclick = () => toggleSubject(id);
+                        yearDiv.appendChild(subjectDiv);
+                    });
+                
+                careerPath.appendChild(yearDiv);
+            });
+        }
+
+        function toggleSubject(subjectId) {
+            const subject = subjects[subjectId];
+            if (subject.status === 'approved') {
+                subject.status = 'pending';
+            } else if (canTakeSubject(subjectId)) {
+                subject.status = 'approved';
+            }
+            renderCareerPath();
+            updateProgress();
+        }
+
+        // Initialize
+        renderCareerPath();
+        updateProgress();
+    </script>
+</body>
+</html>
