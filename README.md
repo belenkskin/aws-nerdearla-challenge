@@ -1,7 +1,26 @@
 # Gestor de Plan de Estudios
 
 Una aplicación web interactiva para gestionar y visualizar el progreso académico de estudiantes universitarios.
+## 📝 Prompt Original
 
+Esta aplicación fue generada usando Amazon Q Developer con el siguiente prompt:
+
+```
+Crear una solucion donde los estudiantes puedan cargar su plan de estudios y cada una de sus materias. Que permita luego actualizar su progreso(seleccionar una materia y pasarla de pendiente a aprobada), y visualizarlo.
+Cada materia tiene nombre, año, requisitos (opcionales) y estado (pendiente por default, o aprovado). Las materias se visualizan como nodos conectados por lineas con las materias de requisitos, ordenadas de izquierda a derecha por año academico.
+Cada nodo de materia se visualizara pendiente= color rojo, aprobada= verde.
+Mostrar un mensaje de progreso dependiento del porcentaje de completitud 
+	•	< 50% → "Dale vos podes!"
+	•	50%–74% → "Dale que ya tenes la mitad de la carrera adentro!"
+	•	≥ 75% → "Ultimo tiron y ya te recibis!!"
+ejemplos:
+nombre, estado, requisitos, año
+Matematica 1, aprobada,'', 1.
+Matematica 2, pendiente, Matematica 1,2
+Pensamiento logico, pendiente,'',1
+Fisica 1, pendiente, [Matematica 1,Pensamiento logico], 2
+En la visualizacion se vera que el nodo de Fisica 1 esta conectado con las materias de 1 año matematica 1 y pensamiento logico
+```
 ## 🚀 Características
 
 - **Gestión de materias**: Agregar, editar y actualizar el estado de las materias
@@ -87,8 +106,16 @@ El código está estructurado en clases para facilitar la extensión:
 - Métodos separados para visualización, almacenamiento y gestión de datos
 - CSS modular con variables fáciles de modificar
 
+
 ## 📱 Compatibilidad
 
 - Navegadores modernos (Chrome, Firefox, Safari, Edge)
 - Dispositivos móviles y tablets
 - No requiere conexión a internet después de la carga inicial
+
+## Conversacion con Amazon Q
+<img width="1299" height="962" alt="image" src="https://github.com/user-attachments/assets/09ed287e-873e-4436-b925-782272337c9d" />
+<img width="1299" height="962" alt="image" src="https://github.com/user-attachments/assets/e1df6914-3c95-43c6-8382-d566d285194a" />
+<img width="1299" height="962" alt="image" src="https://github.com/user-attachments/assets/e342c778-909c-434d-b061-510a5ddb4ded" />
+
+
